@@ -3,3 +3,4 @@ node_modules/
 /firmware/TrafficLights/sdkconfig
 /firmware/TrafficLights/sdkconfig.old
 /firmware/TrafficLights/managed_components/
+/README.md
