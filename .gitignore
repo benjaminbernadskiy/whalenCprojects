@@ -1,0 +1,5 @@
+node_modules/
+/firmware/TrafficLights/build/
+/firmware/TrafficLights/sdkconfig
+/firmware/TrafficLights/sdkconfig.old
+/firmware/TrafficLights/managed_components/

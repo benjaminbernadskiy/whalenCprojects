@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traffic Light Dashboard</title>
+<style>
+  :root { color-scheme: dark; font-family: ui-monospace, Menlo, monospace; background: #111716; color: #f2f3e9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { width: min(100% - 2rem, 60rem); margin: 8vh auto; }
+  header { border-bottom: 2px solid #a4e2c4; padding-bottom: 1.5rem; }
+  h1 { font: 700 clamp(2.3rem, 7vw, 5rem)/.95 system-ui, sans-serif; letter-spacing: -.065em; margin: 0 0 1.25rem; }
+  #connection { margin: 0; color: #a4e2c4; font-size: .88rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: minmax(0, 1fr) auto 8ch; gap: clamp(.55rem, 4vw, 2rem); align-items: center; padding: 1.2rem 0; border-bottom: 1px solid #52605a; }
+  strong, small { display: block; overflow-wrap: anywhere; }
+  small, #empty { color: #bcc8bf; }
+  small { margin-top: .35rem; }
+  .lamps { display: flex; gap: .4rem; }
+  .lamp { width: clamp(.85rem, 4vw, 1.5rem); aspect-ratio: 1; display: inline-block; border-radius: 50%; background: #2b3430; border: 1px solid #627069; }
+  .lamp.on { background: var(--lamp); border-color: var(--lamp); }
+  .state { text-align: right; text-transform: uppercase; font-size: .8rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Traffic light dashboard</h1>
+    <p id="connection" role="status">Connecting to MQTT…</p>
+  </header>
+  <p id="empty">Waiting for traffic lights…</p>
+  <ul id="lights" aria-label="Traffic lights"></ul>
+</main>
+<script>
+  const connection = document.querySelector('#connection');
+  const empty = document.querySelector('#empty');
+  const list = document.querySelector('#lights');
+  const palette = { red: '#ff665e', yellow: '#ffcf56', green: '#67e9a5' };
+
+  function makeRow(light) {
+    const row = document.createElement('li');
+    const label = document.createElement('div');
+    const name = document.createElement('strong');
+    const controller = document.createElement('small');
+    name.textContent = light.name;
+    controller.textContent = light.controller;
+    label.append(name, controller);
+
+    const lamps = document.createElement('span');
+    lamps.className = 'lamps';
+    lamps.setAttribute('aria-hidden', 'true');
+    for (const [color, fill] of Object.entries(palette)) {
+      const lamp = document.createElement('span');
+      lamp.className = light.online && light.color === color ? 'lamp on' : 'lamp';
+      lamp.style.setProperty('--lamp', fill);
+      lamps.append(lamp);
+    }
+
+    const state = document.createElement('span');
+    state.className = 'state';
+    state.textContent = light.online ? light.color : 'Offline';
+    row.append(label, lamps, state);
+    return row;
+  }
+
+  let lastSnapshot = '';
+  async function refresh() {
+    try {
+      const response = await fetch('/api/lights', { signal: AbortSignal.timeout(4000) });
+      if (!response.ok) throw new Error('Dashboard unavailable');
+      const data = await response.json();
+      const count = data.lights.length;
+      const status = data.subscribed
+        ? `MQTT connected · ${count} ${count === 1 ? 'light' : 'lights'}`
+        : 'MQTT disconnected';
+      if (connection.textContent !== status) connection.textContent = status;
+      empty.hidden = count > 0;
+      const snapshot = JSON.stringify(data.lights);
+      if (snapshot !== lastSnapshot) {
+        data.lights.sort((a, b) => a.controller.localeCompare(b.controller) || a.name.localeCompare(b.name));
+        list.replaceChildren(...data.lights.map(makeRow));
+        lastSnapshot = snapshot;
+      }
+    } catch {
+      if (connection.textContent !== 'Dashboard server unreachable') {
+        connection.textContent = 'Dashboard server unreachable';
+      }
+      list.replaceChildren();
+      empty.hidden = true;
+      lastSnapshot = '';
+    } finally {
+      setTimeout(refresh, 500);
+    }
+  }
+  refresh();
+</script>
+</body>
+</html>

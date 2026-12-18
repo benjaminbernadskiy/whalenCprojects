@@ -1,0 +1,7 @@
+{
+  "name": "traffic-light-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "aedes": "0.51.3", "mqtt": "5.14.1" }
+}
