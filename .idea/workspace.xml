@@ -8,10 +8,7 @@
     <option name="/Default/Housekeeping/GlobalSettingsUpgraded/IsUpgraded/@EntryValue" value="true" type="bool" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="52a38854-f7b7-4228-a705-e674cb966cad" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Q1.c" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Q6.c" afterDir="false" />
-    </list>
+    <list default="true" id="52a38854-f7b7-4228-a705-e674cb966cad" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -26,10 +23,10 @@
   <component name="MacroExpansionManager">
     <option name="directoryName" value="ATGARmnG" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "customColor": "",
-  "associatedIndex": 8
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 8
+}</component>
   <component name="ProjectId" id="3LrLKMvSAxbJgkBEwRBbe13UgGU" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -48,22 +45,22 @@
     "cf.first.check.clang-format": "false",
     "cidr.known.project.marker": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "11/9",
+    "git-widget-placeholder": "traffic-lights",
     "nodejs_package_manager_path": "npm",
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
   }
 }]]></component>
-  <component name="SelectedDebugProfileService"><![CDATA[{
-  "profileIdByStamp": [
+  <component name="SelectedDebugProfileService">{
+  &quot;profileIdByStamp&quot;: [
     {
-      "first": {
-        "##RUN_CONFIGURATION##": "C/C++ File.Unnamed"
+      &quot;first&quot;: {
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;C/C++ File.Unnamed&quot;
       },
-      "second": "b262f9bb-b2df-4976-8b43-0338a5284eaa"
+      &quot;second&quot;: &quot;b262f9bb-b2df-4976-8b43-0338a5284eaa&quot;
     }
   ],
-  "modificationCount": 3
-}]]></component>
+  &quot;modificationCount&quot;: 3
+}</component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="52a38854-f7b7-4228-a705-e674cb966cad" name="Changes" comment="" />
